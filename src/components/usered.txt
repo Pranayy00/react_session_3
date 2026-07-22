@@ -1,0 +1,89 @@
+import React, { useReducer } from 'react'
+initialState=0
+const reducer=(state,action)=>{
+    switch (action) {
+        case "increment":
+            return state+1
+
+        case "decrement":
+            return state-1
+
+        case "reset":
+            return  initialState
+            
+           
+        default:
+        return state
+    }
+
+}
+const UseRed_ex = () => {
+   const[count,dispatch]= useReducer(reducer,initialState)
+
+  return (
+    <div>
+        <h1>{count}</h1>
+        <button onClick={()=>dispatch("increment")}>Increment</button>
+        <button onClick={()=>dispatch("decrement")}>decrement</button>
+        <button onClick={()=>dispatch("reset")}>reset</button>
+        
+    </div>
+  )
+}
+
+export default UseRed_ex
+
+
+//whenever there are changes in action state dispatch function calls the reducer fuction and 
+//now reducer function performs action according to called state 
+
+//state is default value , means initial value 
+
+
+dispatch() = "What happened?"
+reducer()  = "What should I do?"
+state      = "Current value."
+
+
+
+
+
+
+
+
+
+import React, { useEffect, useState } from 'react'
+import axios from "axios"
+
+const FetchSinglePost = () => {
+   const[posts,setPosts]= useState({})
+    const[Id,setId]=useState(0)
+
+    const[buttonClicked,setButtonClicked]=useState(null)
+
+    useEffect(()=>{
+        axios.get(`https://jsonplaceholder.typicode.com/posts/${buttonClicked}`)
+        .then((res)=>setPosts(res.data))
+        .catch((err)=>console.log(err))
+
+    },[buttonClicked])
+
+    const handleClicked=()=>{
+        setButtonClicked(Id)
+
+    }
+  return (
+    <>
+    <input type="text" onChange={(e)=>setId(e.target.value)} />
+    <button onClick={handleClicked}>search</button>
+    <h2>{posts.title}</h2>
+
+    </>
+  )
+}
+
+export default FetchSinglePost
+
+
+
+
